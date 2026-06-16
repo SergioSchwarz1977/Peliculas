@@ -6,7 +6,7 @@ export const MovieListContainer = () => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
-  const API_KEY = '93955306273fed843fb339c874770be2'
+  const API_KEY = import.meta.env.VITE_API_KEY
   const API_URL = 'https://api.themoviedb.org/3/movie/popular'
 
   useEffect(() => {
@@ -26,20 +26,20 @@ export const MovieListContainer = () => {
     }
 
     fetchMovies()
-  }, [])
+  }, [API_KEY])
 
   if (loading) return <div style={{ padding: '2rem' }}>Cargando películas...</div>
   if (error) return <div style={{ padding: '2rem' }}>Error: {error}</div>
 
   return (
     <div style={{ padding: '2rem' }}>
-      <h1 style={{textAlign:'center', marginBottom: '3rem'}}>Películas Populares</h1>
+      <h1>Películas Populares</h1>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '1rem' }}>
         {movies.map((movie) => (
           <Link 
             key={movie.id} 
             to={`/detalle/${movie.id}`}
-            style={{ textDecoration: 'none', color: 'inherit', display: 'block', marginBottom: '1rem' }}
+            style={{ textDecoration: 'none', color: 'inherit' }}
           >
             <div style={{ border: '1px solid #ddd', borderRadius: '8px', overflow: 'hidden', cursor: 'pointer', transition: 'transform 0.2s' }} onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.02)'} onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}>
               <img 
@@ -48,8 +48,8 @@ export const MovieListContainer = () => {
                 style={{ width: '100%', height: 'auto' }}
               />
               <div style={{ padding: '1rem' }}>
-                <h3 style={{fontSize: '18px',marginBottom: '0.5rem'}}>{movie.title}</h3>
-                <p style={{fontSize: '16px'}}>⭐ {movie.vote_average.toFixed(1)}</p>
+                <h3>{movie.title}</h3>
+                <p>⭐ {movie.vote_average.toFixed(1)}</p>
               </div>
             </div>
           </Link>

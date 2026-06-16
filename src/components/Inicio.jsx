@@ -6,7 +6,7 @@ export const Inicio = () => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
-  const API_KEY = '93955306273fed843fb339c874770be2'
+  const API_KEY = import.meta.env.VITE_API_KEY
   const API_URL = 'https://api.themoviedb.org/3/movie/popular'
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export const Inicio = () => {
     }
 
     fetchMovies()
-  }, [])
+  }, [API_KEY])
 
   return (
     <div style={{ padding: '2rem' }}>
@@ -36,7 +36,7 @@ export const Inicio = () => {
       </section>
 
       <section>
-        <h2 style={{textAlign:'center', marginBottom: '3rem'}}>Películas destacadas</h2>
+        <h2>Películas destacadas</h2>
         {loading && <p>Cargando...</p>}
         {error && <p>Error: {error}</p>}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '1rem', marginTop: '1rem' }}>

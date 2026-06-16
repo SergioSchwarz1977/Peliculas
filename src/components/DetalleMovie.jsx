@@ -7,7 +7,7 @@ export const DetalleMovie = () => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
-  const API_KEY = '93955306273fed843fb339c874770be2'
+  const API_KEY = import.meta.env.VITE_API_KEY
   const API_URL = `https://api.themoviedb.org/3/movie/${id}`
 
   useEffect(() => {
@@ -27,7 +27,7 @@ export const DetalleMovie = () => {
     }
 
     fetchMovie()
-  }, [id])
+  }, [id, API_KEY])
 
   if (loading) return <div style={{ padding: '2rem' }}>Cargando detalles...</div>
   if (error) return <div style={{ padding: '2rem' }}>Error: {error}</div>
