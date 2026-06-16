@@ -1,0 +1,36 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    padding: 1rem;
+    background: linear-gradient(90deg, #c8dd0b, #f5ecec, red);
+    text-transform: uppercase;
+}
+
+.list{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+    font-size: 22px;
+   
+}
+.list li{
+    color: white;
+    list-style: none;
+
+    &&:hover{
+        color: #fff;
+        transition: all 0.3s ease-in-out;
+        transform: scale(1.1);
+    }
+}
