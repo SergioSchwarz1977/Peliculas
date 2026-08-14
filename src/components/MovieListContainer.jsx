@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import style from './style/Header.module.css'
 
 export const MovieListContainer = () => {
   const [movies, setMovies] = useState([])
@@ -33,7 +34,7 @@ export const MovieListContainer = () => {
 
   return (
     <div style={{ padding: '2rem' }}>
-      <h1>Películas Populares</h1>
+      <h1 className={style.title}>Películas Populares</h1>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '1rem' }}>
         {movies.map((movie) => (
           <Link 

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
+
 export const DetalleMovie = () => {
   const { id } = useParams()
   const [movie, setMovie] = useState(null)

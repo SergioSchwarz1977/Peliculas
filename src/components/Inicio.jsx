@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import style from './style/Header.module.css'
 
 export const Inicio = () => {
   const [movies, setMovies] = useState([])
@@ -36,7 +37,7 @@ export const Inicio = () => {
       </section>
 
       <section>
-        <h2>Películas destacadas</h2>
+        <h2 className={style.title}>Películas destacadas</h2>
         {loading && <p>Cargando...</p>}
         {error && <p>Error: {error}</p>}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '1rem', marginTop: '1rem' }}>
